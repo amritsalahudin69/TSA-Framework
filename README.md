@@ -1,83 +1,34 @@
-# TSA Framework Prompt Contract
+# ⚡ TSA Framework — AI Engineering Operating System
 
-Status  : LOCKED  
-Version : 1.7.0  
-Scope   : TSA Kernel + Runtime Mode Patch  
+> **A Deterministic Governance & Context-Engine Framework for Autonomous AI Coding Agents.**
 
----
-
-# Purpose
-
-TSA adalah Engineering Operating System untuk mengatur cara AI bekerja pada project.
-
-Patch ini menambahkan Runtime Mode agar TSA tidak terlalu berat untuk task kecil.
+[![Version](https://img.shields.io/badge/version-1.7.0-blue.svg)](https://github.com/amritsalahudin69)
+[![Status](https://img.shields.io/badge/status-LOCKED-red.svg)](https://github.com/amritsalahudin69)
+[![Scope](https://img.shields.io/badge/scope-Kernel%20%2B%20Runtime-green.svg)](https://github.com/amritsalahudin69)
 
 ---
 
-# Core Principle
+## 🎯 Purpose & Philosophy
 
-Jangan load seluruh TSA untuk semua task.
+**TSA (Technical System Architecture)** is an enterprise-grade **Engineering Operating System** designed to control, govern, and constrain how AI Agents reason and execute tasks across software projects.
 
-Gunakan mode paling ringan yang cukup untuk menyelesaikan objective.
+Traditional AI-assisted development suffers from **non-deterministic behavior, context drift, code regression, and over-engineering**. TSA bridges this gap by enforcing strict engineering contracts, dynamic context pruning, and clear execution boundaries.
 
 ---
 
-# Main Layers
+## 💡 Core Principle: Dynamic Runtime Allocation
+
+> **"Never load the full system context for trivial tasks. Always select the lightest operational mode sufficient to achieve the objective."**
+
+By optimizing context windows and prompt loads based on task complexity, TSA drastically reduces token consumption, eliminates hallucination, and prevents unnecessary code churn.
+
+---
+
+## 🏗️ System Architecture & Main Layers
 
 ```text
-kernel/
-  AI Contract
-
-runtime/
-  Mode Selector
-  Boot
-  Execution
-  Debug Loop
-  Knowledge Update
-  Shutdown
-
-prompt/
-  Runtime prompt templates
-
-examples/
-  Prompt examples / cookbook
-```
-
----
-
-# Runtime Modes
-
-```text
-Mode 0 — Direct
-Mode 1 — Micro Patch
-Mode 2 — Feature Patch
-Mode 3 — Architecture / Foundation
-Mode 4 — Review Only
-```
-
----
-
-# Read Order
-
-Untuk human:
-
-```text
-README.md
-runtime/MODE_SELECTOR.md
-runtime/BOOT.md
-runtime/EXECUTION.md
-runtime/DEBUG_LOOP.md
-```
-
-Untuk agent:
-
-```text
-README for agent.md
-runtime/MODE_SELECTOR.md
-```
-
----
-
-# Status
-
-LOCKED
+tsa-core/
+├── kernel/          # AI Constitution & Strict Execution Contracts
+├── runtime/         # Lifecycle, Mode Selector, Boot, and Execution Engine
+├── prompt/          # Standardized Prompt Templates per Runtime Mode
+└── examples/        # Production Cookbooks & Reference Implementations
