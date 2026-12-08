@@ -28,6 +28,7 @@ User request
 - `prompt/`: the prompt routing surface.
 - `tools/tsa_contract_check.py`: deterministic health, routing, and integrity validation.
 - `tests/`: repository health regression tests.
+- `skills/tsaframework/`: staged independent skill package with SKILL.md, complete authoritative sources, source-to-capability map, and package tooling.
 - `GITHUB_DOCUMENTATION.md`: installation, invocation, and maintenance documentation.
 
 ## Responsibility boundaries

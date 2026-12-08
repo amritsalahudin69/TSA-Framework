@@ -18,3 +18,9 @@ When a project introduces an actual automation requirement, add a focused valida
 2. Reusing the existing validator.
 3. Adding a failing targeted test.
 4. Documenting the command and limitation.
+
+Also:
+
+- Validate the staged `skills/tsaframework/` package in place.
+- Obtain separately confirmed scope before installing into a user or system skill directory.
+- Revisit the documented persistent-memory and knowledge-library capabilities only when a real implementation requirement exists.

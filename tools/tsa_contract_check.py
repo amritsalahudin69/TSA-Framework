@@ -124,6 +124,50 @@ def check_locked_sources(root: Path) -> list[str]:
     return errors
 
 
+def check_skill_package(root: Path) -> list[str]:
+    errors = []
+    skill = root / "SKILL.md"
+    if not skill.is_file():
+        return ["missing required skill file: SKILL.md"]
+
+    text = skill.read_text(encoding="utf-8")
+    if not text.startswith("---\n") or "name: tsaframework" not in text[:300]:
+        errors.append("SKILL.md is missing valid tsaframework metadata")
+    if "description:" not in text[:300]:
+        errors.append("SKILL.md is missing description metadata")
+    for phase in (
+        "USER REQUEST",
+        "MODE SELECTION",
+        "CONTEXT LOADING",
+        "APPLICABLE SPRINT REQUIREMENTS",
+        "IMPLEMENTATION",
+        "VALIDATION",
+        "DEBUG LOOP",
+        "KNOWLEDGE EVOLUTION",
+        "GOVERNANCE",
+        "SHUTDOWN",
+    ):
+        if phase not in text:
+            errors.append(f"SKILL.md lifecycle is missing: {phase}")
+
+    if "MAX_DEBUG_LOOP = 5" not in (root / "runtime" / "DEBUG_LOOP.md").read_text(
+        encoding="utf-8",
+        errors="replace",
+    ):
+        errors.append("packaged runtime does not preserve MAX_DEBUG_LOOP = 5")
+
+    source_map = root / "SOURCE_CAPABILITY_MAP.md"
+    if not source_map.is_file():
+        errors.append("missing required source-to-capability map: SOURCE_CAPABILITY_MAP.md")
+    else:
+        map_text = source_map.read_text(encoding="utf-8")
+        for sprint in range(10):
+            if f"Sprint {sprint}" not in map_text:
+                errors.append(f"SOURCE_CAPABILITY_MAP.md is missing Sprint {sprint}")
+
+    return errors
+
+
 def health(root: Path) -> dict:
     errors = []
     warnings = []
@@ -179,9 +223,25 @@ def main(argv: list[str] | None = None) -> int:
     mode_parser.add_argument("number", type=int, choices=range(5))
     mode_parser.add_argument("--json", action="store_true")
 
+    package_parser = subparsers.add_parser("package", help="validate an staged skill package")
+    package_parser.add_argument(
+        "--root",
+        type=Path,
+        default=ROOT / "skills" / "tsaframework",
+    )
+    package_parser.add_argument("--json", action="store_true")
+
     args = parser.parse_args(argv)
     if args.command == "health":
         report = health(repository_root(args.root))
+        print_report(report, args.json)
+        return 0 if report["ok"] else 1
+
+    if args.command == "package":
+        root = repository_root(args.root)
+        report = health(root)
+        report["errors"].extend(check_skill_package(root))
+        report["ok"] = not report["errors"]
         print_report(report, args.json)
         return 0 if report["ok"] else 1
 
