@@ -22,9 +22,10 @@ Scope: Independent TSA engineering lifecycle skill
 ## Installation status
 
 - Staged: this repository.
-- Global or user-profile installation: NOT_PERFORMED.
-- Intended user-profile path: `$env:USERPROFILE\.copilot\skills\tsaframework`.
-- Installation scope requires separately confirmed authorization.
+- Windows user-profile installation: completed at `$env:USERPROFILE\.copilot\skills\tsaframework`.
+- The prior install is preserved outside discovery at `$env:USERPROFILE\.copilot\skill-backups\tsaframework-20261208-132228`.
+- The active CLI skill catalog reports source `personal-copilot` at the installed destination.
+- In-session `/skills reload` was requested, but the assistant runtime reported that no reload action was available; a new CLI process discovers the updated package.
 
 ## Validation entry points
 

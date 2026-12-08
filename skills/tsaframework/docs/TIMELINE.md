@@ -16,3 +16,4 @@
 - Mapped Sprint 0-9, runtime, prompts, automation, knowledge, and governance responsibilities.
 - Staged `skills/tsaframework/` in the repository.
 - Extended package validation and package/test coverage without changing host skill installation.
+- Backed up the previous Windows user-profile skill and installed the staged package; validation and CLI discovery resolve the installed destination.
