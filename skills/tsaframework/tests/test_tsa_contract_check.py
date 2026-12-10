@@ -85,7 +85,7 @@ class TsaContractCheckTests(unittest.TestCase):
         self.assertEqual(check_skill_package(root), [])
         self.assertTrue(health(root)["ok"], health(root))
 
-    def test_skill_contract_preserves_50_agreements_and_user_invariant(self) -> None:
+    def test_skill_contract_preserves_50_agreements_and_general_scope(self) -> None:
         root = Path(__file__).resolve().parents[1]
         if root.name != "tsaframework":
             root = root / "skills" / "tsaframework"
@@ -93,7 +93,8 @@ class TsaContractCheckTests(unittest.TestCase):
         agreements = sum(1 for line in contract.splitlines() if line.startswith("# AGREEMENT "))
         self.assertEqual(agreements, 50)
         skill = (root / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("twelve small canonical NB1 units", skill)
+        for project_specific_term in ("Number" + "blocks", "N" + "B1", "E" + "P30"):
+            self.assertNotIn(project_specific_term, skill)
 
 
 if __name__ == "__main__":

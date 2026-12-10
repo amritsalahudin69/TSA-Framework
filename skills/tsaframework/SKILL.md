@@ -112,6 +112,32 @@ Python is for validation and routing. It must not claim an engineering decision 
 
 Every change should have evidence, validation, a version/source reference, and only the necessary documentation update. At shutdown, stop after the final report and do not introduce new scope.
 
-## User-specific Numberblocks invariant
+## P4 Operational CLI
 
-For EP30 and future Numberblocks fraction scenes using this staging, keep exactly twelve small canonical NB1 units as the counted arithmetic cast throughout. They remain on screen and perform regrouping/highlighting. Never replace or clone them into NB6/NB3/NB2 result groups. Exactly one larger canonical character occupies the fixed guide/result slot and transforms in place among NB1, NB6, NB3, and NB2 as required. Preserve the distinction in the story bible, cue script, implementation, and validation.
+Use the installed or source `tsa` CLI instead of reproducing TSA state logic in
+agent prompts. Discovery and bounded operations use JSON-compatible output:
+
+```text
+tsa agent discover --json
+tsa agent context --task <id> --session <id> --mode 3 --json
+tsa agent handoff --task <id> --session <id> --output handoff.json --json
+tsa mcp manifest --json
+tsa release matrix --json
+tsa release integrity --root <package-root> --json
+```
+
+The TSA Core remains authoritative. Agent skill text is routing metadata, not
+an implementation of project state or knowledge governance.
+
+## P5 Live Integration
+
+Use the verified `tsa-mcp` stdio bridge only when an MCP host is actually
+available. The bridge exposes read-oriented TSA operations and rejects mutation
+tools unless handled by a separately authorized host workflow.
+
+```text
+tsa-mcp
+tsa agent discover --json
+tsa release matrix --json
+tsa release integrity --root <package-root> --json
+```
