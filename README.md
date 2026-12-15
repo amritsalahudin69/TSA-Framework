@@ -10,27 +10,6 @@ simulation production framework.
 - **Project state schema:** 4
 - **Agent adapter protocol:** 1.0
 
-> **Release notice:** No private 1.7.5 release is published. The public
-> `TSA-Framework` repository is not an authorized distribution target. Do not
-> download or publish internal TSA artifacts there.
-
-## Distribution policy
-
-The creator has designated TSA for private/internal use by the creator and
-authorized team members only. No public/open-source distribution or public
-license is requested. Private distribution does not require a public `LICENSE`
-file; it still requires authorized access and normal checks for secrets,
-third-party material, and unrelated or unauthorized content.
-
-Distribution modes are distinct:
-
-- `PRIVATE_INTERNAL_DISTRIBUTION` is the current, authorized mode. Artifacts
-  may be shared only through a verified private repository with authorized
-  team access.
-- `PUBLIC_OPEN_SOURCE_DISTRIBUTION` is not authorized. Do not use the public
-  repository or publish public assets unless the creator gives a new,
-  explicit instruction and all applicable rights and security gates pass.
-
 ## Why TSA
 
 AI-assisted engineering can lose context, reload irrelevant material, repeat
