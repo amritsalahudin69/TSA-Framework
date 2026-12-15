@@ -9,9 +9,6 @@ simulation production framework.
 - **Version:** 1.7.5 (CLI/Core and staged skill)
 - **Project state schema:** 4
 - **Agent adapter protocol:** 1.0
-- **Distribution:** `PRIVATE_INTERNAL_DISTRIBUTION`
-- **Ownership:** Creator-declared
-- **Status:** LOCKED TSA contracts; private release publication is pending required gates.
 
 > **Release notice:** No private 1.7.5 release is published. The public
 > `TSA-Framework` repository is not an authorized distribution target. Do not
